@@ -1,6 +1,6 @@
-const db = require('./db.config');
+const db = require('../db.config');
 
-// Model User (berisi qurey dasar
+// Model User (berisi query dasar)
 const User = {
     getAll: callback => {
         db.query('SELECT * FROM users', callback);
@@ -11,16 +11,30 @@ const User = {
     },
 
     create: (data, callback) => {
-        db.query('INSERT INTO users (name, email) VALUES (?, ?)', [data.name, data.email], callback);
+        db.query(
+            'INSERT INTO users (name, email) VALUES (?, ?)',
+            [data.name, data.email],
+            callback
+        );
     },
 
     update: (id, data, callback) => {
-        db.query('UPDATE users SET name = ?, email = ? WHERE id = ?', [data.name, data.email, id], callback);
+        db.query(
+            'UPDATE users SET name = ?, email = ? WHERE id = ?',
+            [data.name, data.email, id],
+            callback
+        );
     },
+
 
     delete: (id, callback) => {
         db.query('DELETE FROM users WHERE id = ?', [id], callback);
-    }   
+    },
+
+
+    findByEmail: (email, callback) => {
+        db.query('SELECT * FROM users WHERE email = ?', [email], callback);
+    }
 };
 
 module.exports = User;

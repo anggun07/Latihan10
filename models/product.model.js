@@ -1,4 +1,4 @@
-const db = require("./db.config");
+const db = require("../db.config");
 
 // Model Product — berisi query dasar
 const Product = {
